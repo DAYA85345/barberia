@@ -1,59 +1,94 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema web para el agendamiento de citas y gestión de servicios en barberías (Huancayo)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Estado de compilación"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Descargas totales"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Última versión estable"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="Licencia"></a>
-</p>
+Proyecto de titulación — Diseño y Programación Web
+IESTP "Santiago Antúnez de Mayolo"
 
-## Acerca de Laravel
+**Autora:** Castillo Leon Dayana Solange
+**Asesor:** Moscoso Bravo Erick Donniex
 
-Laravel es un framework de aplicaciones web con una sintaxis expresiva y elegante. Creemos que el desarrollo debe ser una experiencia agradable y creativa para ser verdaderamente gratificante. Laravel elimina el dolor del desarrollo facilitando tareas comunes utilizadas en muchos proyectos web, tales como:
+## Descripción
 
-- [Motor de enrutamiento simple y rápido](https://laravel.com/docs/routing).
-- [Contenedor de inyección de dependencias potente](https://laravel.com/docs/container).
-- Múltiples backends para almacenamiento de [sesión](https://laravel.com/docs/session) y [caché](https://laravel.com/docs/cache).
-- ORM de [base de datos](https://laravel.com/docs/eloquent) expresivo e intuitivo.
-- [Migraciones de esquema](https://laravel.com/docs/migrations) agnósticas a la base de datos.
-- [Procesamiento robusto de trabajos en segundo plano](https://laravel.com/docs/queues).
-- [Transmisión de eventos en tiempo real](https://laravel.com/docs/broadcasting).
+Sistema web que permite a los clientes de una barbería reservar su cita sin crear cuenta, eligiendo servicio, barbero, fecha y hora disponible. El cliente recibe un código con el que, junto a su teléfono, puede consultar o cancelar su cita (hasta 2 horas antes). El personal (barberos y administrador) ingresa con usuario y contraseña. El sistema evita cruces de horarios, valida los datos y registra el estado de cada cita.
 
-Laravel es accesible, potente y proporciona las herramientas necesarias para aplicaciones grandes y robustas.
+**Problema que resuelve:** las barberías de Huancayo agendan por llamadas o mensajes, lo que genera cruces de horarios, citas perdidas y falta de control de los servicios.
 
-## Aprender sobre Laravel
+### Roles
 
-Laravel cuenta con la documentación más completa y detallada, así como una biblioteca de videotutoriales de todos los frameworks modernos de aplicaciones web, lo que hace que empezar con el framework sea muy sencillo. También puedes revisar [Laravel Learn](https://laravel.com/learn), donde te guiarán paso a paso en la construcción de una aplicación moderna de Laravel.
+| Rol | Qué puede hacer |
+|---|---|
+| Cliente (sin cuenta) | Reservar, consultar y cancelar su cita con código + teléfono. |
+| Barbero | Ver solo su propia agenda (solo lectura). No puede modificar citas. |
+| Administrador | Gestionar servicios, barberos, horarios, citas, estados y reportes. |
 
-Si no tienes ganas de leer, [Laracasts](https://laracasts.com) puede ayudarte. Laracasts contiene miles de videotutoriales sobre diversos temas, incluyendo Laravel, PHP moderno, pruebas unitarias y JavaScript. Mejora tus habilidades explorando su biblioteca de videos.
+### Reglas principales
 
-## Patrocinadores de Laravel
+- Horas cada 15 minutos dentro del horario del barbero; un corte no se puede reservar si no termina antes del cierre.
+- Mínimo 60 min y máximo 30 días de anticipación; sin cruces; máximo 3 citas activas por cliente.
+- Celular peruano de 9 dígitos que empieza con 9; nombre solo con letras.
+- Las reglas están en el backend (Laravel) **y** en la base de datos (restricciones y triggers de MySQL).
+- Seguridad: contraseñas con bcrypt, token CSRF, consultas preparadas, bloqueo tras 5 intentos fallidos, roles validados en el servidor, límites anti-abuso.
 
-Queremos extender nuestro agradecimiento a los siguientes patrocinadores por financiar el desarrollo de Laravel. Si te interesa convertirte en patrocinador, por favor visita el [programa de socios de Laravel](https://partners.laravel.com).
+## Tecnologías
 
-### Socios Premium
+Laravel 12 (PHP 8.2+) · Bootstrap 5 · MySQL 8.0 en Docker · Git/GitHub
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+> El sistema usa **MySQL**, no SQLite. Si `php artisan migrate` falla o crea una base SQLite, es porque falta el archivo `.env` (ver paso 3).
 
-## Contribuir
+## Requisitos
 
-¡Gracias por considerar contribuir al framework de Laravel! La guía de contribución se encuentra en la [documentación de Laravel](https://laravel.com/docs/contributions).
+PHP 8.2 o superior (extensiones pdo_mysql, mbstring, openssl, tokenizer, xml, ctype, fileinfo), Composer, Docker Desktop (abierto) y Git.
 
-## Código de conducta
+## Instalación paso a paso
 
-Para garantizar que la comunidad de Laravel sea acogedora para todos, por favor revisa y cumple con el [Código de conducta](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+# 1. Clonar el repositorio
+git clone <URL-DEL-REPOSITORIO> barberia
+cd barberia
 
-## Vulnerabilidades de seguridad
+# 2. Instalar las dependencias (esto crea la carpeta vendor/)
+composer install
 
-Si descubres una vulnerabilidad de seguridad dentro de Laravel, por favor envía un correo electrónico a Taylor Otwell a través de [taylor@laravel.com](mailto:taylor@laravel.com). Todas las vulnerabilidades de seguridad serán atendidas con prontitud.
+# 3. Crear el archivo .env (usa MySQL) y la clave de la aplicación
+cp .env.example .env          # en Windows: copy .env.example .env
+php artisan key:generate
 
-## Licencia
+# 4. Levantar MySQL en Docker (esperar ~30 segundos la primera vez)
+docker compose up -d
 
-El framework de Laravel es software de código abierto bajo la [licencia MIT](https://opensource.org/licenses/MIT).
+# 5. Crear las tablas, reglas (triggers) y datos de ejemplo
+php artisan migrate --seed
+
+# 6. Iniciar el sistema
+php artisan serve
+```
+
+Abrir <http://localhost:8000>
+
+Importante: la carpeta `vendor/` y el archivo `.env` no se suben a GitHub (son archivos generados y el `.env` guarda contraseñas). Se crean con los pasos 2 y 3.
+
+## Cuentas de ejemplo (solo para pruebas)
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador | admin@barberia.local | Admin12345! |
+| Barbero | barbero@barberia.local | Barbero12345! |
+| Barbero | barbero2@barberia.local | Barbero12345! |
+| Barbero | barbero3@barberia.local | Barbero12345! |
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `app/Models` | Modelos Eloquent |
+| `app/Http/Controllers` | Controladores |
+| `app/Services` | Reglas del negocio y reservas |
+| `database/migrations` | Tablas, restricciones y triggers |
+| `resources/views` | Vistas Blade (Bootstrap 5) |
+| `routes/web.php` | Rutas |
+| `PRUEBAS.md` | Casos de prueba |
+
+## Si algo falla
+
+- Error de conexión: revisar que Docker esté abierto y que `.env` tenga las mismas claves que `docker-compose.yml`.
+- Cambiaste claves después de crear el contenedor: `docker compose down -v` y luego `docker compose up -d`.
+- `php artisan optimize:clear` limpia la caché.
