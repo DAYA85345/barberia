@@ -3,9 +3,6 @@
 Proyecto de titulación — Diseño y Programación Web
 IESTP "Santiago Antúnez de Mayolo"
 
-**Autora:** Castillo Leon Dayana Solange
-**Asesor:** Moscoso Bravo Erick Donniex
-
 ## Descripción
 
 Sistema web que permite a los clientes de una barbería reservar su cita sin crear cuenta, eligiendo servicio, barbero, fecha y hora disponible. El cliente recibe un código con el que, junto a su teléfono, puede consultar o cancelar su cita (hasta 2 horas antes). El personal (barberos y administrador) ingresa con usuario y contraseña. El sistema evita cruces de horarios, valida los datos y registra el estado de cada cita.
