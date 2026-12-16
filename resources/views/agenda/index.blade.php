@@ -33,7 +33,7 @@
   @else
     <div class="table-responsive">
       <table class="table align-middle">
-        <thead><tr><th>Hora</th><th>Cliente</th><th>Servicio</th>@if ($esAdmin)<th>Barbero</th>@endif<th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <thead><tr><th>Hora</th><th>Cliente</th><th>Servicio</th>@if ($esAdmin)<th>Barbero</th>@endif<th>Precio</th><th>Estado</th>@if ($esAdmin)<th>Acciones</th>@endif</tr></thead>
         <tbody>
         @foreach ($citas as $c)
           <tr class="{{ $c->estado === 'cancelada' ? 'text-secondary' : '' }}">
@@ -43,7 +43,7 @@
             @if ($esAdmin)<td>{{ $c->barbero }}</td>@endif
             <td>S/ {{ number_format($c->precio_cobrado, 2) }}</td>
             <td><span class="badge badge-estado-{{ $c->estado }}">{{ $c->estado }}</span></td>
-            <td>
+            @if ($esAdmin)<td>
               @foreach (\App\Services\ReservaService::transicionesPosibles($c) as $nuevo)
                 <form class="d-inline" method="post" action="{{ route('agenda.estado', $c->id) }}"
                       @if ($nuevo === 'cancelada') onsubmit="return confirm('¿Cancelar esta cita?')" @endif>
@@ -55,7 +55,7 @@
                   </button>
                 </form>
               @endforeach
-            </td>
+            </td>@endif
           </tr>
         @endforeach
         </tbody>

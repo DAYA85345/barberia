@@ -30,8 +30,10 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 // ---------- Administrador y barbero: agenda ----------
 Route::middleware(['auth', 'rol:admin,barbero'])->group(function () {
     Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda.index');
-    Route::post('/agenda/{id}/estado', [AgendaController::class, 'estado'])->whereNumber('id')->name('agenda.estado');
 });
+// Cambiar el estado de una cita: SOLO el administrador (el barbero únicamente consulta).
+Route::post('/agenda/{id}/estado', [AgendaController::class, 'estado'])
+    ->middleware(['auth', 'rol:admin'])->whereNumber('id')->name('agenda.estado');
 
 // ---------- Solo administrador ----------
 Route::middleware(['auth', 'rol:admin'])->prefix('admin')->name('admin.')->group(function () {
